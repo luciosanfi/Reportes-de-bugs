@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BugShop - Practica reportes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>BugShop - Tienda demo</h1>
+    <!-- label que confunde: "Buscar productos" pero es un placeholder -->
+    <div class="search-box">
+      <label for="search">Buscar productos</label>
+      <input id="search" placeholder="Buscar..." />
+    </div>
+    <button id="open-cart" aria-label="Abrir carrito">Carrito (0)</button>
+  </header>
+
+  <main class="container">
+    <section class="products" id="products">
+      <!-- Cards generadas por JS; incluíremos algunos elementos estáticos con bugs -->
+      <article class="product-card" data-id="1">
+        <img src="https://example.invalid/image-not-found.jpg" alt="">
+        <h2 class="product-title">Alimento Premium</h2>
+        <p class="product-desc">Súper alimento para perros.</p>
+        <p class="price">$5000</p>
+        <button class="add-to-cart" data-id="1">Agregar al carrito</button>
+      </article>
+
+      <article class="product-card" data-id="2">
+        <img src="assets/food2.jpg" alt="food">
+        <h2 class="product-title">Collar bonito</h2>
+        <!-- precio con coma en vez de punto -->
+        <p class="price">3,200</p>
+        <!-- botón con data-id incorrecto (bug intencional) -->
+        <button class="add-to-cart" data-id="999">Agregar</button>
+      </article>
+
+      <article class="product-card" data-id="3">
+        <img src="assets/med.jpg" alt="medicamento">
+        <h2 class="product-title">Medicamento X</h2>
+        <p class="price">1200</p>
+        <!-- falta aria-label -->
+        <button class="add-to-cart">Comprar ya</button>
+      </article>
+
+      <!-- Producto sin precio (bug de contenido) -->
+      <article class="product-card" data-id="4">
+        <img src="assets/unknown.jpg" alt="producto">
+        <h2 class="product-title">Producto misterioso</h2>
+        <p class="product-desc">Descripción incompleta...</p>
+        <p class="price"></p>
+        <button class="add-to-cart" data-id="4">Agregar</button>
+      </article>
+    </section>
+
+    <aside class="cart" id="cart">
+      <h2>Tu carrito</h2>
+      <div id="cart-items"></div>
+      <div class="cart-summary">
+        <p>Total: <span id="cart-total">$0</span></p>
+        <button id="checkout">Finalizar compra</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- modal que a veces aparece y no se puede cerrar (bug disruptivo intencional) -->
+  <div id="broken-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Oferta especial</h3>
+      <p>Ganaste un cupón.</p>
+      <!-- falta botón de cerrar -->
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>BugShop - Practica reportes de bugs. &copy; 2025</p>
+    <!-- typo intencional en contacto -->
+    <p>Contacto: soporte[arroba]bugshoop.com</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
